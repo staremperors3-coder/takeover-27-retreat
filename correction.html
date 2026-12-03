@@ -1,0 +1,369 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registration Correction | TAKEOVER '27</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f3f5f9;
+  color: #263449;
+  padding: 25px 15px;
+}
+
+.container {
+  max-width: 620px;
+  margin: 30px auto;
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 8px 30px #14213d12;
+}
+
+.header {
+  background: #172554;
+  color: white;
+  text-align: center;
+  padding: 30px 20px;
+}
+
+.header h1 {
+  color: #e8bd70;
+  font-size: 27px;
+  margin-bottom: 10px;
+}
+
+.header p {
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.content {
+  padding: 25px;
+}
+
+h2 {
+  color: #172554;
+  font-size: 21px;
+  margin-bottom: 12px;
+}
+
+.intro {
+  color: #68758a;
+  font-size: 13px;
+  line-height: 1.7;
+  margin-bottom: 22px;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: bold;
+  margin-bottom: 7px;
+  color: #34445d;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #dce2eb;
+  border-radius: 8px;
+  font-size: 14px;
+  margin-bottom: 18px;
+  background: white;
+  outline: none;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: #c99b45;
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+small {
+  display: block;
+  color: #8490a0;
+  font-size: 11px;
+  margin-top: -12px;
+  margin-bottom: 18px;
+  line-height: 1.5;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  background: #c99b45;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+.notice {
+  background: #fff8e9;
+  border-left: 4px solid #c99b45;
+  padding: 13px;
+  font-size: 12px;
+  line-height: 1.7;
+  margin-bottom: 22px;
+  border-radius: 5px;
+}
+
+#message {
+  margin-top: 18px;
+  padding: 13px;
+  border-radius: 7px;
+  font-size: 13px;
+  line-height: 1.6;
+  display: none;
+}
+
+.success {
+  display: block !important;
+  background: #e9f8ef;
+  color: #176638;
+}
+
+.failure {
+  display: block !important;
+  background: #fff0f0;
+  color: #a52b2b;
+}
+
+.footer {
+  text-align: center;
+  padding: 18px;
+  background: #f8fafc;
+  color: #8490a0;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.trap {
+  position: absolute;
+  left: -9999px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="header">
+    <h1>TAKEOVER '27</h1>
+    <p>THE LORD OUR RIGHTEOUSNESS<br>
+    PROPHETIC TABERNACLE OUTREACH</p>
+    <p>11TH – 15TH JANUARY, 2027</p>
+  </div>
+
+  <div class="content">
+
+    <h2>Registration Correction</h2>
+
+    <p class="intro">
+      If you noticed an error in the information you submitted
+      during registration, kindly complete this form to request
+      a correction.
+    </p>
+
+    <div class="notice">
+      <strong>Important:</strong> Your identity details will be
+      checked against your original registration. Submitting this
+      form does not automatically change your registration.
+      The convention administration must review your request first.
+    </div>
+
+    <form id="correctionForm">
+
+      <label>Registration Reference Number *</label>
+      <input type="text" name="registration_code"
+        placeholder="Enter your registration number"
+        maxlength="80" required>
+
+      <label>Registered Email Address *</label>
+      <input type="email" name="email"
+        placeholder="The email used during registration"
+        maxlength="254" required>
+
+      <label>First Name *</label>
+      <input type="text" name="first_name"
+        placeholder="Your registered first name"
+        maxlength="100" required>
+
+      <label>Last Name (Surname) *</label>
+      <input type="text" name="surname"
+        placeholder="Your registered surname"
+        maxlength="100" required>
+
+      <label>Middle Name(s)</label>
+      <input type="text" name="middle_names"
+        placeholder="Your registered middle name(s)"
+        maxlength="150">
+      <small>Leave blank if no middle name was provided during registration.</small>
+
+      <label>Registered Phone Number *</label>
+      <input type="tel" name="phone"
+        placeholder="Your registered phone number"
+        maxlength="25" required>
+
+      <label>Information to Correct *</label>
+      <select name="field_to_correct" required>
+        <option value="">Select information</option>
+        <option value="surname">Surname</option>
+        <option value="first_name">First Name</option>
+        <option value="middle_names">Middle Names</option>
+        <option value="phone">Phone Number</option>
+        <option value="whatsapp">WhatsApp Number</option>
+        <option value="email">Email Address</option>
+        <option value="gender">Gender</option>
+        <option value="marital_status">Marital Status</option>
+        <option value="nationality">Nationality</option>
+        <option value="state_of_residence">State of Residence</option>
+        <option value="residential_address">Residential Address</option>
+        <option value="affiliation">Member or Visitor</option>
+        <option value="attendance_type">Attendance Type</option>
+        <option value="arrival_date">Arrival Date</option>
+        <option value="arrival_time">Arrival Time</option>
+        <option value="coming_with_children">Coming with Children</option>
+        <option value="children_count">Number of Children</option>
+        <option value="children_details">Children's Details</option>
+        <option value="pregnant_or_lactating">Pregnancy or Lactation</option>
+        <option value="medical_dietary_notes">Medical or Dietary Notes</option>
+        <option value="emergency_contact_name">Emergency Contact Name</option>
+        <option value="emergency_contact_phone">Emergency Contact Phone</option>
+        <option value="emergency_contact_relationship">Emergency Contact Relationship</option>
+        <option value="department_unit">Department or Unit</option>
+        <option value="transportation_method">Transportation Method</option>
+        <option value="transportation_other">Other Transportation Details</option>
+        <option value="prayer_request">Prayer Request</option>
+      </select>
+
+      <label>Correct Information *</label>
+      <textarea name="requested_value"
+        placeholder="Enter the correct information you want recorded..."
+        maxlength="2000" required></textarea>
+
+      <label>Reason for Correction</label>
+      <textarea name="reason"
+        placeholder="Briefly explain why this correction is necessary..."
+        maxlength="1000"></textarea>
+
+      <div class="trap" aria-hidden="true">
+        <label>Website</label>
+        <input type="text" name="website"
+          tabindex="-1" autocomplete="off">
+      </div>
+
+      <button type="submit" id="submitBtn">
+        Submit Correction Request
+      </button>
+
+      <div id="message" role="status" aria-live="polite"></div>
+
+    </form>
+  </div>
+
+  <div class="footer">
+    THE LORD OUR RIGHTEOUSNESS PROPHETIC TABERNACLE OUTREACH<br>
+    TAKEOVER '27 RETREAT<br>
+    Official Registration Support
+  </div>
+
+</div>
+
+<script>
+const SUPABASE_URL =
+  "https://oqumxftqeajkxebphnta.supabase.co";
+
+const SUPABASE_KEY =
+  "sb_publishable_Hjs7U24Yihs6lxhEiFqj9w_jjVs_rBK";
+
+const form = document.getElementById("correctionForm");
+const button = document.getElementById("submitBtn");
+const message = document.getElementById("message");
+
+form.addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  const formData = new FormData(form);
+
+  const payload = {
+    registration_code: formData.get("registration_code").trim(),
+    email: formData.get("email").trim(),
+    first_name: formData.get("first_name").trim(),
+    surname: formData.get("surname").trim(),
+    middle_names: formData.get("middle_names").trim(),
+    phone: formData.get("phone").trim(),
+    field_to_correct: formData.get("field_to_correct"),
+    requested_value: formData.get("requested_value").trim(),
+    reason: formData.get("reason").trim(),
+    website: formData.get("website")
+  };
+
+  button.disabled = true;
+  button.textContent = "Verifying Details...";
+  message.className = "";
+  message.style.display = "none";
+
+  try {
+    const response = await fetch(
+      SUPABASE_URL + "/functions/v1/submit-correction-request",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": SUPABASE_KEY
+        },
+        body: JSON.stringify(payload)
+      }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error(
+        result.error || "Unable to submit your request."
+      );
+    }
+
+    message.className = "success";
+    message.textContent =
+      "Your details have been verified and your correction request " +
+      "has been submitted successfully. The convention administration " +
+      "will review it.";
+
+    form.reset();
+
+  } catch (error) {
+    message.className = "failure";
+    message.textContent =
+      error.message || "Something went wrong. Please try again.";
+  } finally {
+    button.disabled = false;
+    button.textContent = "Submit Correction Request";
+  }
+});
+</script>
+
+</body>
+</html>

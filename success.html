@@ -1,0 +1,232 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Registration Successful | TAKEOVER '27</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 25px 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(145deg, #101d32, #173b63);
+    font-family: Arial, Helvetica, sans-serif;
+    color: #26364a;
+}
+
+.success-card {
+    width: 100%;
+    max-width: 720px;
+    padding: 40px 30px;
+    background: #fff;
+    border-radius: 22px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.25);
+    text-align: center;
+}
+
+.checkmark {
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #e8f5ed;
+    color: #218653;
+    font-size: 43px;
+    font-weight: bold;
+}
+
+h1 {
+    margin: 0 0 10px;
+    color: #173b63;
+    font-size: 28px;
+    line-height: 1.3;
+}
+
+h2 {
+    margin: 0 0 25px;
+    color: #b18a3c;
+    font-size: 22px;
+}
+
+p {
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+.message {
+    margin: 20px 0;
+}
+
+.partner {
+    margin: 25px 0;
+    padding: 22px;
+    background: #f5f8fc;
+    border-radius: 15px;
+}
+
+.partner h3 {
+    margin-top: 0;
+    color: #173b63;
+    font-size: 18px;
+}
+
+.email-box {
+    margin: 25px 0;
+    padding: 20px;
+    background: #fff8e9;
+    border: 1px solid #ead7a8;
+    border-radius: 13px;
+}
+
+.email-box strong {
+    display: block;
+    margin-bottom: 8px;
+    color: #8b6828;
+}
+
+.reference {
+    margin: 25px 0;
+    padding: 18px;
+    background: #f1f5f9;
+    border: 1px dashed #a6b5c7;
+    border-radius: 12px;
+}
+
+.reference small {
+    display: block;
+    margin-bottom: 9px;
+    color: #64748b;
+}
+
+.reference strong {
+    color: #173b63;
+    font-size: 21px;
+    overflow-wrap: anywhere;
+}
+
+.church-name {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #e0e5eb;
+    color: #173b63;
+    font-weight: bold;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+@media(max-width: 500px) {
+    .success-card {
+        padding: 30px 19px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    h2 {
+        font-size: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<main class="success-card">
+
+    <div class="checkmark">✓</div>
+
+    <h1>REGISTRATION SUCCESSFUL!</h1>
+    <h2>THANK YOU!</h2>
+
+    <div class="message">
+        <p>
+            Thank you for registering for
+            <strong>TAKEOVER '27 RETREAT</strong>.
+            Your registration has been successfully received,
+            and we look forward to welcoming you!
+        </p>
+    </div>
+
+    <section class="partner">
+
+        <h3>SPECIAL THANKS TO OUR PARTNERS!</h3>
+
+        <p>
+            If you have partnered with us towards this convention,
+            we sincerely appreciate your partnership.
+            May God richly bless you.
+        </p>
+
+    </section>
+
+    <p>
+        Whether you are attending, partnering with us, or both,
+        we are grateful to have you as part of
+        <strong>TAKEOVER '27.</strong>
+    </p>
+
+    <section class="email-box">
+
+        <strong>PLEASE CHECK YOUR EMAIL</strong>
+
+        <p id="email-message">
+            Your registration confirmation and official convention
+            pass contain your registration reference number and
+            further information.
+        </p>
+
+    </section>
+
+    <section class="reference">
+
+        <small>YOUR REGISTRATION REFERENCE NUMBER</small>
+
+        <strong id="reference-number">Loading...</strong>
+
+    </section>
+
+    <p>
+        Please keep your registration reference number safe
+        for future enquiries.
+    </p>
+
+    <footer class="church-name">
+
+        THE LORD OUR RIGHTEOUSNESS<br>
+        PROPHETIC TABERNACLE OUTREACH
+
+    </footer>
+
+</main>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+
+const reference = params.get("reference");
+const emailSent = params.get("emailSent");
+
+document.getElementById("reference-number").textContent =
+    reference || "Please contact the registration administrator.";
+
+if (emailSent !== "1") {
+    document.getElementById("email-message").textContent =
+        "Your registration has been received, but email delivery could not be confirmed. Please keep your reference number and contact the registration administrator if your official pass does not arrive.";
+}
+</script>
+
+</body>
+</html>

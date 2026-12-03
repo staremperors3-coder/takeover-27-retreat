@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TAKEOVER '27 | Admin Dashboard</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#f4f6fa;color:#202b3c}
+.login-screen{position:fixed;inset:0;z-index:9999;background:#101d35;display:flex;justify-content:center;align-items:center;padding:20px}
+.login-box{background:#fff;width:100%;max-width:390px;padding:32px 25px;border-radius:16px}
+.login-box h2{color:#182b49;margin-bottom:8px}
+.login-box p{color:#7e8999;font-size:13px;margin-bottom:24px;line-height:1.6}
+.login-box input{width:100%;padding:14px;border:1px solid #dce2eb;border-radius:8px;margin-bottom:15px;font-size:14px}
+.login-box button{width:100%;padding:15px;background:#182b49;color:#fff;border:0;border-radius:8px;font-weight:bold;cursor:pointer}
+.login-message{font-size:13px;color:#b33;margin-top:15px;line-height:1.5}
+body:not(.authenticated) .sidebar,body:not(.authenticated) .main{display:none}
+.sidebar{width:250px;height:100vh;background:#101d35;color:#fff;position:fixed;padding:28px 18px;overflow-y:auto}
+.brand{font-size:21px;font-weight:bold;color:#e5bd70;margin-bottom:8px}
+.subtitle{font-size:11px;color:#b8c2d4;margin-bottom:35px;line-height:1.6}
+.menu-title{color:#8c9bb3;font-size:11px;margin:25px 10px 12px;letter-spacing:1px}
+.menu a{display:flex;align-items:center;justify-content:space-between;padding:13px 12px;color:#dce4f1;text-decoration:none;border-radius:8px;margin-bottom:7px;font-size:14px;gap:10px}
+.menu a.active,.menu a:hover{background:#263958;color:#e5bd70}
+.nav-count{background:#d64c4c;color:white;border-radius:20px;padding:3px 7px;font-size:10px;font-weight:bold;min-width:20px;text-align:center}
+.main{margin-left:250px;padding:30px;max-width:1600px}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px;gap:15px}
+.topbar h1{font-size:25px}
+.topbar p{color:#7c8798;font-size:13px;margin-top:7px}
+.admin{background:#fff;padding:12px 18px;border-radius:10px;font-size:13px;box-shadow:0 3px 12px #00000008}
+.welcome{background:linear-gradient(120deg,#152744,#304d72);color:white;padding:28px;border-radius:15px;margin-bottom:25px}
+.welcome h2{color:#e8c57e;margin-bottom:10px}
+.welcome p{font-size:13px;color:#d5deeb;line-height:1.7}
+.section-title{margin:28px 0 16px;font-size:17px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.card{background:#fff;padding:19px;border-radius:13px;box-shadow:0 3px 14px #00000007;border:1px solid #edf0f5;min-width:0}
+.card small{color:#7e8999;font-size:12px}
+.card h2{font-size:29px;margin:13px 0 7px;color:#182b49}
+.card span{font-size:11px;color:#8792a2}
+.clickable-card{cursor:pointer;transition:transform .2s,box-shadow .2s}
+.clickable-card:hover{transform:translateY(-3px);box-shadow:0 8px 22px #00000012}
+.content-box{background:#fff;border-radius:13px;padding:23px;margin-top:22px;border:1px solid #edf0f5}
+.content-box h3{font-size:16px;margin-bottom:12px;color:#182b49}
+.empty{text-align:center;padding:30px 10px;color:#8994a4;font-size:13px;line-height:1.8}
+[hidden]{display:none!important}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.panel-head p{font-size:12px;color:#8792a2;margin-top:5px}
+.action-btn{padding:10px 15px;border:0;border-radius:7px;background:#182b49;color:#fff;cursor:pointer;font-weight:bold}
+.action-btn.gold{background:#c99b45}
+.action-btn.danger{background:#a93636}
+.action-btn:disabled{opacity:.55;cursor:not-allowed}
+.search-input,.field-input{width:100%;padding:12px;border:1px solid #dce2eb;border-radius:8px;font-size:13px;margin:0 0 15px;background:#fff}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:650px;text-align:left}
+th,td{padding:12px;border-bottom:1px solid #edf0f5;font-size:12px;vertical-align:top}
+th{background:#f1f4f8;color:#596579}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:#f5f7fa}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.info-item{background:#f5f7fa;padding:14px;border-radius:8px;overflow-wrap:anywhere}
+.info-item small{color:#8792a2;display:block;margin-bottom:7px}
+.info-item strong{font-size:13px;color:#182b49;white-space:pre-wrap}
+.subheading{color:#182b49;border-bottom:2px solid #e5bd70;padding-bottom:10px;margin:22px 0 14px}
+.request-card{border:1px solid #e7ebf1;border-radius:10px;padding:15px;margin-bottom:12px;cursor:pointer}
+.request-card:hover{border-color:#c99b45;background:#fffdf8}
+.request-card h4{font-size:14px;color:#182b49;margin-bottom:7px}
+.request-card p{font-size:12px;color:#6f7b8d;line-height:1.6}
+.status-pill{display:inline-block;border-radius:20px;padding:4px 8px;background:#fff2d7;color:#8a5a0b;font-size:10px;font-weight:bold}
+.status-pill.approved{background:#e5f6eb;color:#176638}
+.status-pill.rejected{background:#fdeaea;color:#a52b2b}
+.review-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.review-cell{background:#f5f7fa;border-radius:8px;padding:13px;overflow-wrap:anywhere}
+.review-cell small{display:block;color:#8792a2;margin-bottom:7px;font-size:11px}
+.review-cell strong{font-size:13px;color:#182b49;white-space:pre-wrap}
+.notice{background:#fff8e9;border-left:4px solid #c99b45;padding:12px;font-size:12px;line-height:1.6;border-radius:5px;margin:12px 0}
+@media(max-width:1100px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){.sidebar{width:190px}.main{margin-left:190px;padding:20px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.sidebar{width:100%;height:auto;position:relative;padding:18px}.subtitle{margin-bottom:15px}.menu{display:flex;overflow-x:auto;gap:7px}.menu a{white-space:nowrap;margin:0;padding:11px}.menu-title{display:none}.main{margin-left:0;padding:18px}.topbar{align-items:flex-start;flex-direction:column}.topbar h1{font-size:21px}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{padding:14px}.card h2{font-size:24px}.content-box{padding:16px}.review-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="login-screen" id="login-screen">
+  <div class="login-box">
+    <h2>TAKEOVER '27</h2>
+    <p>Church Administration Portal<br>Sign in with your authorised administrator account.</p>
+    <form id="admin-login">
+      <input type="email" id="admin-email" placeholder="Administrator email" autocomplete="username" required>
+      <input type="password" id="admin-password" placeholder="Password" autocomplete="current-password" required>
+      <button type="submit" id="login-button">Sign In</button>
+      <div class="login-message" id="login-message"></div>
+    </form>
+  </div>
+</div>
+
+<aside class="sidebar">
+  <div class="brand">TAKEOVER '27</div>
+  <div class="subtitle">THE LORD OUR RIGHTEOUSNESS<br>PROPHETIC TABERNACLE OUTREACH</div>
+  <div class="menu-title">MAIN MENU</div>
+  <nav class="menu">
+    <a href="#" id="nav-overview" class="active">▦ Overview</a>
+    <a href="#" id="nav-registrations">♙ Registrations</a>
+    <a href="#" id="nav-corrections">✎ Correction Requests <span class="nav-count" id="correction-badge" hidden>0</span></a>
+    <a href="#payments" id="nav-payments">₦ Payments</a>
+    <a href="#reports" id="nav-reports">▤ Reports</a>
+  </nav>
+  <div class="menu-title">ACCOUNT</div>
+  <nav class="menu">
+    <a href="#" id="nav-refresh">↻ Refresh Dashboard</a>
+    <a href="#" id="nav-logout">↪ Sign Out</a>
+  </nav>
+</aside>
+
+<main class="main">
+  <header class="topbar">
+    <div><h1 id="page-title">Dashboard Overview</h1><p id="page-subtitle">Welcome to your convention administration centre.</p></div>
+    <div class="admin" id="admin-name">Church Administrator</div>
+  </header>
+
+  <section id="overview-section">
+    <section class="welcome">
+      <h2>TAKEOVER '27 RETREAT</h2>
+      <p>Monday 11th – Friday 15th January, 2027<br>Registration and Convention Management Portal</p>
+    </section>
+
+    <h3 class="section-title">Registration Overview</h3>
+    <section class="stats">
+      <div class="card clickable-card" data-filter="all"><small>Total Registrations</small><h2 id="stat-total">—</h2><span>Click to view all registrants →</span></div>
+      <div class="card clickable-card" data-filter="children"><small>Total Children / Wards</small><h2 id="stat-children">—</h2><span>Sum of registered children →</span></div>
+      <div class="card clickable-card" data-filter="bringing"><small>Attendees Bringing Children</small><h2 id="stat-bringing">—</h2><span>Click to view attendees →</span></div>
+      <div class="card clickable-card" data-filter="pregnant"><small>Pregnant / Lactating</small><h2 id="stat-pregnant">—</h2><span>Special provision list →</span></div>
+    </section>
+
+    <h3 class="section-title">Attendee Breakdown</h3>
+    <section class="stats">
+      <div class="card clickable-card" data-filter="male"><small>Male Attendees</small><h2 id="stat-male">—</h2><span>View male registrations →</span></div>
+      <div class="card clickable-card" data-filter="female"><small>Female Attendees</small><h2 id="stat-female">—</h2><span>View female registrations →</span></div>
+      <div class="card clickable-card" data-filter="fulltime"><small>Full-time Attendance</small><h2 id="stat-fulltime">—</h2><span>View full-time attendees →</span></div>
+      <div class="card clickable-card" data-filter="parttime"><small>Part-time Attendance</small><h2 id="stat-parttime">—</h2><span>View part-time attendees →</span></div>
+      <div class="card clickable-card" data-filter="members"><small>Church Members</small><h2 id="stat-members">—</h2><span>View members →</span></div>
+      <div class="card clickable-card" data-filter="visitors"><small>Visitors</small><h2 id="stat-visitors">—</h2><span>View visitors →</span></div>
+      <div class="card clickable-card" data-filter="medical"><small>Medical / Dietary Notes</small><h2 id="stat-medical">—</h2><span>Special care information →</span></div>
+      <div class="card clickable-card" data-filter="transport"><small>Transport Arrangements</small><h2 id="stat-transport">—</h2><span>View transport details →</span></div>
+      <div class="card clickable-card" data-filter="today"><small>Registered Today</small><h2 id="stat-today">—</h2><span>Today's registrations →</span></div>
+      <div class="card clickable-card" data-filter="arrivals"><small>Expected Arrivals Recorded</small><h2 id="stat-arrivals">—</h2><span>View arrival details →</span></div>
+    </section>
+    <div class="content-box">
+      <h3>Planning note</h3>
+      <p style="font-size:12px;color:#718096;line-height:1.7">Children / wards is calculated by adding the values in <b>children_count</b>. Attendees bringing children is counted separately from the number of children. Pregnancy/lactation and medical/dietary information should be used only by authorised staff for appropriate provision.</p>
+    </div>
+  </section>
+
+  <section class="content-box" id="registrant-list" hidden>
+    <div class="panel-head"><div><h3 id="registrant-heading">All Registrants</h3><p id="registrant-total">Loading records...</p></div><button class="action-btn" id="back-overview">Back to Overview</button></div>
+    <input id="registrant-search" class="search-input" type="search" placeholder="Search name, registration number, phone or email...">
+    <div class="table-wrap"><table><thead><tr><th>Registration No.</th><th>Full Name</th><th>Phone</th><th>Email</th><th>Status</th></tr></thead><tbody id="registrant-table-body"></tbody></table></div>
+    <p id="registrant-error" style="color:#b33;margin-top:15px;font-size:12px"></p>
+  </section>
+
+  <section class="content-box" id="registrant-profile" hidden>
+    <div class="panel-head"><div><h3>Registrant Profile</h3><p id="profile-registration-code"></p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="action-btn gold" id="edit-profile-button">Edit Registration</button><button class="action-btn" id="back-to-list">Back to Registrants</button></div></div>
+    <div id="profile-loading" style="padding:15px;color:#8792a2">Loading registrant information...</div>
+    <div id="profile-content"></div>
+    <div id="profile-edit-form" hidden></div>
+    <p id="profile-error" style="color:#b33;margin-top:15px;font-size:12px"></p>
+  </section>
+
+  <section class="content-box" id="corrections-section" hidden>
+    <div class="panel-head"><div><h3>Correction Requests</h3><p id="correction-summary">Requests submitted by attendees for administration review.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="action-btn" id="refresh-corrections">Refresh Requests</button><button class="action-btn" id="corrections-back">Back to Overview</button></div></div>
+    <div id="correction-list"></div>
+    <div id="correction-detail" hidden></div>
+    <p id="correction-error" style="color:#b33;margin-top:12px;font-size:12px"></p>
+  </section>
+
+  <section class="content-box" id="payments">
+    <h3>Payment Management</h3>
+    <div class="empty">Payment verification remains separate. To add accurate payment totals and records here, the payments table columns and verification workflow must be connected.</div>
+  </section>
+  <section class="content-box" id="reports">
+    <h3>Convention Reports</h3>
+    <div class="empty">The live registration statistics above can be used for planning. Exportable reports can be added after confirming the required report format.</div>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://oqumxftqeajkxebphnta.supabase.co";
+const SUPABASE_KEY = "sb_publishable_Hjs7U24Yihs6lxhEiFqj9w_jjVs_rBK";
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+let allRegistrants = [];
+let currentRegistrant = null;
+let activeFilter = "all";
+let currentCorrection = null;
+let allCorrectionRequests = [];
+let correctionRealtimeChannel = null;
+
+const $ = id => document.getElementById(id);
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, ch => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+  }[ch]));
+}
+function showPage(page, title, subtitle) {
+  ["overview-section","registrant-list","registrant-profile","corrections-section"].forEach(id => $(id).hidden = true);
+  $(page).hidden = false;
+  $("page-title").textContent = title;
+  $("page-subtitle").textContent = subtitle || "";
+  document.querySelectorAll(".menu a").forEach(a => a.classList.remove("active"));
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function setActiveNav(id) { $(id).classList.add("active"); }
+
+function matchesFilter(r, filter) {
+  const val = v => String(v ?? "").trim().toLowerCase();
+  switch(filter) {
+    case "children": return Number(r.children_count || 0) > 0;
+    case "bringing": return r.coming_with_children === true;
+    case "pregnant": return r.pregnant_or_lactating === true;
+    case "male": return val(r.gender) === "male";
+    case "female": return val(r.gender) === "female";
+    case "fulltime": return val(r.attendance_type).includes("full");
+    case "parttime": return val(r.attendance_type).includes("part");
+    case "members": return val(r.affiliation).includes("member");
+    case "visitors": return val(r.affiliation).includes("visitor");
+    case "medical": return !!val(r.medical_dietary_notes);
+    case "transport": return !!val(r.transportation_method) || !!val(r.transportation_other);
+    case "today": return r.created_at && new Date(r.created_at).toDateString() === new Date().toDateString();
+    case "arrivals": return !!r.arrival_date;
+    default: return true;
+  }
+}
+function countWhere(filter) { return allRegistrants.filter(r => matchesFilter(r,filter)).length; }
+
+async function fetchAllRegistrations() {
+  let rows = [], from = 0, pageSize = 1000;
+  while (true) {
+    const {data,error} = await supabaseClient.from("registrations")
+      .select("*").order("created_at",{ascending:false}).range(from,from+pageSize-1);
+    if (error) throw error;
+    rows = rows.concat(data || []);
+    if (!data || data.length < pageSize) break;
+    from += pageSize;
+  }
+  allRegistrants = rows;
+}
+function updateStats() {
+  const set = (id,value) => $(id).textContent = Number(value || 0).toLocaleString();
+  set("stat-total",allRegistrants.length);
+  set("stat-children",allRegistrants.reduce((sum,r)=>sum+(r.coming_with_children===true?Math.max(0,Number(r.children_count)||0):0),0));
+  set("stat-bringing",countWhere("bringing"));
+  set("stat-pregnant",countWhere("pregnant"));
+  set("stat-male",countWhere("male"));
+  set("stat-female",countWhere("female"));
+  set("stat-fulltime",countWhere("fulltime"));
+  set("stat-parttime",countWhere("parttime"));
+  set("stat-members",countWhere("members"));
+  set("stat-visitors",countWhere("visitors"));
+  set("stat-medical",countWhere("medical"));
+  set("stat-transport",countWhere("transport"));
+  set("stat-today",countWhere("today"));
+  set("stat-arrivals",countWhere("arrivals"));
+}
+async function loadDashboardData() {
+  try {
+    await fetchAllRegistrations();
+    updateStats();
+    $("registrant-error").textContent = "";
+  } catch(error) {
+    console.error(error);
+    $("stat-total").textContent = "—";
+    $("registrant-error").textContent = "Could not load registration statistics: " + error.message;
+  }
+  await loadCorrectionCount();
+}
+
+function openRegistrantList(filter="all") {
+  activeFilter = filter;
+  const labels = {
+    all:"All Registrants",children:"Children / Wards",bringing:"Attendees Bringing Children",
+    pregnant:"Pregnant / Lactating Attendees",male:"Male Attendees",female:"Female Attendees",
+    fulltime:"Full-time Attendees",parttime:"Part-time Attendees",members:"Church Members",
+    visitors:"Visitors",medical:"Medical / Dietary Notes",transport:"Transport Arrangements",
+    today:"Registered Today",arrivals:"Expected Arrivals Recorded"
+  };
+  $("registrant-heading").textContent = labels[filter] || "All Registrants";
+  $("registrant-search").value = "";
+  renderRegistrants();
+  showPage("registrant-list",labels[filter] || "All Registrants","Select a registrant to view the full registration profile.");
+  setActiveNav("nav-registrations");
+}
+function renderRegistrants() {
+  const query = $("registrant-search").value.toLowerCase().trim();
+  const records = allRegistrants.filter(r => matchesFilter(r,activeFilter)).filter(r =>
+    [r.registration_code,r.surname,r.first_name,r.middle_names,r.phone,r.email]
+      .some(v=>String(v||"").toLowerCase().includes(query))
+  );
+  $("registrant-total").textContent = `${records.length} record(s) shown`;
+  $("registrant-table-body").innerHTML = records.map(r => `
+    <tr data-id="${escapeHTML(r.id)}">
+      <td>${escapeHTML(r.registration_code || "—")}</td>
+      <td>${escapeHTML([r.surname,r.first_name,r.middle_names].filter(Boolean).join(" "))}</td>
+      <td>${escapeHTML(r.phone || "—")}</td>
+      <td>${escapeHTML(r.email || "—")}</td>
+      <td>${escapeHTML(r.registration_status || "—")}</td>
+    </tr>`).join("") || `<tr><td colspan="5" style="padding:25px;text-align:center;color:#8792a2">No matching registrations.</td></tr>`;
+  $("registrant-table-body").querySelectorAll("tr[data-id]").forEach(row =>
+    row.addEventListener("click",()=>openRegistrantProfile(row.dataset.id))
+  );
+}
+function displayValue(value) {
+  if (value === null || value === undefined || value === "") return "Not provided";
+  if (typeof value === "boolean") return value ? "Yes" : "No";
+  return String(value);
+}
+async function openRegistrantProfile(id) {
+  currentRegistrant = null;
+  showPage("registrant-profile","Registrant Profile","Full attendee registration details.");
+  $("profile-loading").style.display = "block";
+  $("profile-content").innerHTML = "";
+  $("profile-edit-form").hidden = true;
+  $("profile-error").textContent = "";
+  const {data:r,error} = await supabaseClient.from("registrations").select("*").eq("id",id).single();
+  $("profile-loading").style.display = "none";
+  if(error || !r) { $("profile-error").textContent = error?.message || "Registrant not found."; return; }
+  currentRegistrant = r;
+  $("profile-registration-code").textContent = "Registration No: " + (r.registration_code || "Not assigned");
+  const groups = [
+    {title:"Personal Information",fields:[["surname","Surname"],["first_name","First Name"],["middle_names","Middle Names"],["gender","Gender"],["marital_status","Marital Status"],["nationality","Nationality"]]},
+    {title:"Contact Information",fields:[["phone","Phone Number"],["whatsapp","WhatsApp Number"],["email","Email Address"],["residential_address","Residential Address"],["state_of_residence","State of Residence"]]},
+    {title:"Convention Attendance",fields:[["affiliation","Member or Visitor"],["attendance_type","Attendance Type"],["arrival_date","Expected Arrival Date"],["arrival_time","Expected Arrival Time"],["department_unit","Department or Unit"],["transportation_method","Transportation Method"],["transportation_other","Other Transportation Details"]]},
+    {title:"Children and Special Care",fields:[["coming_with_children","Coming with Children"],["children_count","Number of Children"],["children_details","Children's Details"],["pregnant_or_lactating","Pregnancy or Lactation"],["medical_dietary_notes","Medical or Dietary Notes"]]},
+    {title:"Emergency Contact",fields:[["emergency_contact_name","Contact Name"],["emergency_contact_phone","Contact Phone"],["emergency_contact_relationship","Relationship"]]},
+    {title:"Other Registration Details",fields:[["prayer_request","Prayer Request"],["information_consent","Information Consent"],["privacy_consent","Privacy Consent"],["registration_status","Registration Status"],["created_at","Date Registered"],["updated_at","Last Updated"]]}
+  ];
+  $("profile-content").innerHTML = groups.map(g=>`
+    <h3 class="subheading">${escapeHTML(g.title)}</h3>
+    <div class="info-grid">${g.fields.map(([key,label])=>`
+      <div class="info-item"><small>${escapeHTML(label)}</small><strong>${escapeHTML(displayValue(r[key]))}</strong></div>
+    `).join("")}</div>`).join("");
+}
+function openEditForm() {
+  if(!currentRegistrant) return;
+  const r=currentRegistrant, box=$("profile-edit-form");
+  const fields=[
+    ["surname","Surname","text"],["first_name","First Name","text"],["middle_names","Middle Names","text"],
+    ["phone","Phone Number","text"],["whatsapp","WhatsApp Number","text"],["email","Email Address","email"],
+    ["gender","Gender","text"],["marital_status","Marital Status","text"],["nationality","Nationality","text"],
+    ["state_of_residence","State of Residence","text"],["residential_address","Residential Address","text"],
+    ["affiliation","Member or Visitor","text"],["attendance_type","Attendance Type","text"],
+    ["arrival_date","Arrival Date","date"],["arrival_time","Arrival Time","time"],
+    ["department_unit","Department or Unit","text"],["transportation_method","Transportation Method","text"],
+    ["transportation_other","Other Transportation","text"],["children_count","Number of Children","number"],
+    ["children_details","Children's Details","text"],["medical_dietary_notes","Medical or Dietary Notes","text"],
+    ["emergency_contact_name","Emergency Contact Name","text"],["emergency_contact_phone","Emergency Contact Phone","text"],
+    ["emergency_contact_relationship","Emergency Contact Relationship","text"],["prayer_request","Prayer Request","text"]
+  ];
+  const booleans=[["coming_with_children","Coming with Children"],["pregnant_or_lactating","Pregnancy or Lactation"],["information_consent","Information Consent"],["privacy_consent","Privacy Consent"]];
+  box.innerHTML=`
+    <div class="content-box" style="margin-top:18px">
+      <h3>Edit Registrant Information</h3>
+      <form id="edit-registrant-form">
+        <div class="info-grid">${fields.map(([key,label,type])=>`
+          <label style="font-size:12px;color:#596579">${escapeHTML(label)}
+            <input class="field-input" style="margin-top:6px" type="${type}" name="${key}" value="${escapeHTML(r[key] ?? "")}">
+          </label>`).join("")}
+          ${booleans.map(([key,label])=>`
+            <label style="font-size:12px;color:#596579">${escapeHTML(label)}
+              <select class="field-input" style="margin-top:6px" name="${key}">
+                <option value="true" ${r[key]===true?"selected":""}>Yes</option>
+                <option value="false" ${r[key]===false?"selected":""}>No</option>
+              </select>
+            </label>`).join("")}
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
+          <button class="action-btn gold" type="submit">Save Changes</button>
+          <button class="action-btn" type="button" id="cancel-edit">Cancel</button>
+        </div>
+        <p id="edit-form-message" style="font-size:12px;margin-top:12px"></p>
+      </form>
+    </div>`;
+  $("profile-content").hidden=true;
+  box.hidden=false;
+  $("cancel-edit").addEventListener("click",cancelEditForm);
+  $("edit-registrant-form").addEventListener("submit",saveRegistrantChanges);
+}
+function cancelEditForm() { $("profile-edit-form").hidden=true; $("profile-content").hidden=false; }
+async function saveRegistrantChanges(event) {
+  event.preventDefault();
+  if(!currentRegistrant) return;
+  const form=event.currentTarget, msg=$("edit-form-message"), btn=form.querySelector('button[type="submit"]');
+  const fd=new FormData(form), updates={};
+  const boolFields=["coming_with_children","pregnant_or_lactating","information_consent","privacy_consent"];
+  fd.forEach((v,k)=>{
+    if(boolFields.includes(k)) updates[k]=v==="true";
+    else if(k==="children_count") updates[k]=v.trim()===""?null:Number(v);
+    else updates[k]=v.trim()===""?null:v.trim();
+  });
+  if(updates.children_count!==null && (!Number.isInteger(updates.children_count)||updates.children_count<0)) {
+    msg.style.color="#b33"; msg.textContent="Children count must be a whole number of zero or more."; return;
+  }
+  btn.disabled=true; btn.textContent="Saving...";
+  const {data,error}=await supabaseClient.from("registrations").update(updates).eq("id",currentRegistrant.id).select().single();
+  if(error) { msg.style.color="#b33"; msg.textContent="Update failed: "+error.message; btn.disabled=false; btn.textContent="Save Changes"; return; }
+  currentRegistrant=data;
+  await loadDashboardData();
+  await openRegistrantProfile(data.id);
+}
+
+async function loadCorrectionCount() {
+  const {count,error}=await supabaseClient.from("correction_requests").select("id",{count:"exact",head:true}).eq("status","PENDING");
+  if(error) { console.error("Correction count:",error); $("correction-badge").hidden=true; return; }
+  const n=count||0;
+  $("correction-badge").textContent=n>99?"99+":String(n);
+  $("correction-badge").hidden=n===0;
+  $("correction-summary").textContent=`${n} pending request(s) awaiting review.`;
+}
+async function openCorrections() {
+  showPage("corrections-section","Correction Requests","Review attendee requests before changing original registrations.");
+  setActiveNav("nav-corrections");
+  $("correction-detail").hidden=true;
+  $("correction-list").hidden=false;
+  await loadCorrectionRequests();
+}
+async function loadCorrectionRequests() {
+  $("correction-error").textContent="";
+  $("correction-list").innerHTML='<p style="padding:18px;color:#8792a2">Loading correction requests...</p>';
+  const {data,error}=await supabaseClient.from("correction_requests")
+    .select("id,registration_id,registration_code,attendee_name,attendee_email,field_to_correct,current_value,requested_value,reason,status,reviewed_by,reviewed_at,admin_note,created_at")
+    .order("created_at",{ascending:false});
+  if(error) { $("correction-list").innerHTML=""; $("correction-error").textContent="Unable to load requests: "+error.message; return; }
+  allCorrectionRequests=data||[];
+  const pending=allCorrectionRequests.filter(r=>r.status==="PENDING");
+  $("correction-summary").textContent=`${pending.length} pending · ${allCorrectionRequests.length} total request(s).`;
+  $("correction-list").innerHTML=allCorrectionRequests.length?allCorrectionRequests.map(r=>`
+    <div class="request-card" data-request-id="${escapeHTML(r.id)}">
+      <div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap">
+        <h4>${escapeHTML(r.attendee_name||"Attendee name unavailable")}</h4>
+        <span class="status-pill ${String(r.status).toLowerCase()}">${escapeHTML(r.status)}</span>
+      </div>
+      <p><b>Registration:</b> ${escapeHTML(r.registration_code)}<br>
+      <b>Correction:</b> ${escapeHTML(r.field_to_correct.replaceAll("_"," "))}<br>
+      <b>Submitted:</b> ${escapeHTML(new Date(r.created_at).toLocaleString())}</p>
+    </div>`).join(""):'<div class="empty">No correction requests have been submitted yet.</div>';
+  $("correction-list").querySelectorAll("[data-request-id]").forEach(card=>
+    card.addEventListener("click",()=>openCorrectionDetail(card.dataset.requestId))
+  );
+  await loadCorrectionCount();
+}
+function openCorrectionDetail(id) {
+  const r=allCorrectionRequests.find(x=>x.id===id);
+  if(!r) return;
+  currentCorrection=r;
+  $("correction-list").hidden=true;
+  const detail=$("correction-detail");
+  detail.hidden=false;
+  const pending=r.status==="PENDING";
+  detail.innerHTML=`
+    <div class="panel-head">
+      <div><h3>Review Correction Request</h3><p>${escapeHTML(r.registration_code)} · ${escapeHTML(r.attendee_name||"")}</p></div>
+      <button class="action-btn" id="back-correction-list">Back to Requests</button>
+    </div>
+    <div class="notice">Approving this request updates the attendee's original registration. Rejecting it leaves the original registration unchanged.</div>
+    <div class="review-grid">
+      <div class="review-cell"><small>Attendee</small><strong>${escapeHTML(r.attendee_name||"—")}</strong></div>
+      <div class="review-cell"><small>Registered email</small><strong>${escapeHTML(r.attendee_email||"—")}</strong></div>
+      <div class="review-cell"><small>Information to correct</small><strong>${escapeHTML(r.field_to_correct.replaceAll("_"," "))}</strong></div>
+      <div class="review-cell"><small>Submitted</small><strong>${escapeHTML(new Date(r.created_at).toLocaleString())}</strong></div>
+      <div class="review-cell"><small>Current information</small><strong>${escapeHTML(displayValue(r.current_value))}</strong></div>
+      <div class="review-cell"><small>Requested information</small><strong>${escapeHTML(displayValue(r.requested_value))}</strong></div>
+    </div>
+    <div class="review-cell"><small>Attendee's reason</small><strong>${escapeHTML(r.reason||"No reason supplied")}</strong></div>
+    <p style="font-size:12px;color:#596579;margin:16px 0 7px">Administrator note (optional)</p>
+    <textarea id="admin-correction-note" class="search-input" rows="3" placeholder="Add a note for the review record..." ${pending?"":"disabled"}>${escapeHTML(r.admin_note||"")}</textarea>
+    <p id="review-action-message" style="font-size:12px;margin:10px 0"></p>
+    ${pending?`<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="action-btn gold" id="approve-correction">Approve and Update Registration</button><button class="action-btn danger" id="reject-correction">Reject Request</button></div>`:`<p style="font-size:12px;color:#6f7b8d;margin-top:14px">Reviewed: ${escapeHTML(r.reviewed_at?new Date(r.reviewed_at).toLocaleString():"—")} · ${escapeHTML(r.admin_note||"No administrator note")}</p>`}
+  `;
+  $("back-correction-list").addEventListener("click",()=>{
+    detail.hidden=true; $("correction-list").hidden=false;
+  });
+  if(pending) {
+    $("approve-correction").addEventListener("click",()=>reviewCorrection("APPROVED"));
+    $("reject-correction").addEventListener("click",()=>reviewCorrection("REJECTED"));
+  }
+}
+async function reviewCorrection(decision) {
+  if(!currentCorrection) return;
+  const msg=$("review-action-message");
+  const approve=$("approve-correction"), reject=$("reject-correction");
+  if(decision==="APPROVED" && !confirm("Approve this correction and update the original registration?")) return;
+  if(decision==="REJECTED" && !confirm("Reject this correction request? The original registration will remain unchanged.")) return;
+  if(approve) approve.disabled=true;
+  if(reject) reject.disabled=true;
+  msg.style.color="#596579"; msg.textContent="Saving review...";
+  const {data,error}=await supabaseClient.rpc("review_correction_request",{
+    p_request_id:currentCorrection.id,
+    p_decision:decision,
+    p_admin_note:$("admin-correction-note")?.value.trim()||null
+  });
+  if(error) {
+    msg.style.color="#b33";
+    msg.textContent="Could not complete review: "+error.message;
+    if(approve) approve.disabled=false;
+    if(reject) reject.disabled=false;
+    return;
+  }
+  msg.style.color="#176638";
+  msg.textContent=decision==="APPROVED"?"Request approved and registration updated.":"Request rejected. Original registration was not changed.";
+  await loadDashboardData();
+  await loadCorrectionRequests();
+  const updated=allCorrectionRequests.find(x=>x.id===currentCorrection.id);
+  if(updated) openCorrectionDetail(updated.id);
+}
+
+$("registrant-search").addEventListener("input",renderRegistrants);
+document.querySelectorAll("[data-filter]").forEach(card=>card.addEventListener("click",()=>openRegistrantList(card.dataset.filter)));
+$("nav-overview").addEventListener("click",e=>{e.preventDefault();showPage("overview-section","Dashboard Overview","Welcome to your convention administration centre.");setActiveNav("nav-overview");});
+$("nav-registrations").addEventListener("click",e=>{e.preventDefault();openRegistrantList("all");});
+$("nav-corrections").addEventListener("click",e=>{e.preventDefault();openCorrections();});
+$("nav-refresh").addEventListener("click",e=>{e.preventDefault();loadDashboardData();});
+$("nav-logout").addEventListener("click",async e=>{e.preventDefault();await supabaseClient.auth.signOut();location.reload();});
+$("back-overview").addEventListener("click",()=>{showPage("overview-section","Dashboard Overview","Welcome to your convention administration centre.");setActiveNav("nav-overview");});
+$("back-to-list").addEventListener("click",()=>openRegistrantList(activeFilter));
+$("edit-profile-button").addEventListener("click",openEditForm);
+$("refresh-corrections").addEventListener("click",loadCorrectionRequests);
+$("corrections-back").addEventListener("click",()=>{showPage("overview-section","Dashboard Overview","Welcome to your convention administration centre.");setActiveNav("nav-overview");});
+
+const loginForm=$("admin-login"), loginMessage=$("login-message"), loginButton=$("login-button");
+async function checkAdmin() {
+  const {data:{session}}=await supabaseClient.auth.getSession();
+  if(!session) { document.body.classList.remove("authenticated"); $("login-screen").style.display="flex"; return; }
+  const {data:admin,error}=await supabaseClient.from("admin_users").select("full_name").eq("user_id",session.user.id).maybeSingle();
+  if(error||!admin) { await supabaseClient.auth.signOut(); document.body.classList.remove("authenticated"); $("login-screen").style.display="flex"; loginMessage.textContent="Administrator access could not be verified."; return; }
+  document.body.classList.add("authenticated");
+  $("login-screen").style.display="none";
+  $("admin-name").textContent=admin.full_name||"Church Administrator";
+  await loadDashboardData();
+  if (!correctionRealtimeChannel) {
+    correctionRealtimeChannel = supabaseClient
+      .channel("takeover-correction-request-updates")
+      .on("postgres_changes", {
+        event: "*",
+        schema: "public",
+        table: "correction_requests"
+      }, async () => {
+        await loadCorrectionCount();
+        if (!$("corrections-section").hidden) await loadCorrectionRequests();
+      })
+      .subscribe();
+  }
+}
+loginForm.addEventListener("submit",async event=>{
+  event.preventDefault(); loginButton.disabled=true; loginButton.textContent="Signing in..."; loginMessage.textContent="";
+  try {
+    const {error}=await supabaseClient.auth.signInWithPassword({
+      email:$("admin-email").value.trim(),password:$("admin-password").value
+    });
+    if(error) throw error;
+    await checkAdmin();
+    if(!document.body.classList.contains("authenticated")) throw new Error("Administrator access could not be verified.");
+  } catch(error) { loginMessage.textContent=error.message; }
+  finally { loginButton.disabled=false; loginButton.textContent="Sign In"; }
+});
+supabaseClient.auth.onAuthStateChange((_event,session)=>{
+  if(!session) { document.body.classList.remove("authenticated"); $("login-screen").style.display="flex"; }
+});
+checkAdmin();
+</script>
+</body>
+</html>
