@@ -736,35 +736,71 @@ placeholder="Email address" required>
     <br><br>
     
     
+
 <h4>Department / Unit Served (If Member):</h4>
 
-<input type="checkbox" id="choir" name="department_unit" value="Choir/Music">
-<label for="choir">Choir/Music</label>
-<br>
+<input type="checkbox" id="dept-ministers" name="department_unit" value="Ministers">
+<label for="dept-ministers">Ministers</label><br>
 
-<input type="checkbox" id="protocol" name="department_unit" value="Protocol">
-<label for="protocol">Protocol</label>
-<br>
+<input type="checkbox" id="dept-men" name="department_unit" value="Men">
+<label for="dept-men">Men</label><br>
 
-<input type="checkbox" id="technical" name="department_unit" value="Technical">
-<label for="technical">Technical</label>
-<br>
+<input type="checkbox" id="dept-women" name="department_unit" value="Women">
+<label for="dept-women">Women</label><br>
 
-<input type="checkbox" id="media" name="department_unit" value="Media">
-<label for="media">Media</label>
-<br>
+<input type="checkbox" id="dept-youth" name="department_unit" value="Youth">
+<label for="dept-youth">Youth</label><br>
 
-<input type="checkbox" id="ushering" name="department_unit" value="Ushering">
-<label for="ushering">Ushering</label>
-<br>
+<input type="checkbox" id="dept-children" name="department_unit" value="Children">
+<label for="dept-children">Children</label><br>
 
-<input type="checkbox" id="welfare" name="department_unit" value="Welfare">
-<label for="welfare">Welfare</label>
-<br>
+<input type="checkbox" id="dept-choir" name="department_unit" value="Choir">
+<label for="dept-choir">Choir</label><br>
 
-<input type="checkbox" id="none" name="department_unit" value="None">
-<label for="none">None</label>
-<br>
+<input type="checkbox" id="dept-sanctuary" name="department_unit" value="Sanctuary">
+<label for="dept-sanctuary">Sanctuary</label><br>
+
+<input type="checkbox" id="dept-hospitality" name="department_unit" value="Hospitality">
+<label for="dept-hospitality">Hospitality</label><br>
+
+<input type="checkbox" id="dept-evangelism" name="department_unit" value="Evangelism">
+<label for="dept-evangelism">Evangelism</label><br>
+
+<input type="checkbox" id="dept-aviation" name="department_unit" value="Aviation">
+<label for="dept-aviation">Aviation</label><br>
+
+<input type="checkbox" id="dept-transport" name="department_unit" value="Transport">
+<label for="dept-transport">Transport</label><br>
+
+<input type="checkbox" id="dept-traffic" name="department_unit" value="Traffic">
+<label for="dept-traffic">Traffic</label><br>
+
+<input type="checkbox" id="dept-protocol" name="department_unit" value="Protocol">
+<label for="dept-protocol">Protocol</label><br>
+
+<input type="checkbox" id="dept-theatre" name="department_unit" value="Theatre">
+<label for="dept-theatre">Theatre</label><br>
+
+<input type="checkbox" id="dept-testimony" name="department_unit" value="Testimony">
+<label for="dept-testimony">Testimony</label><br>
+
+<input type="checkbox" id="dept-follow-up" name="department_unit" value="Follow-Up">
+<label for="dept-follow-up">Follow-Up</label><br>
+
+<input type="checkbox" id="dept-media" name="department_unit" value="Media">
+<label for="dept-media">Media</label><br>
+
+<input type="checkbox" id="dept-console" name="department_unit" value="Console">
+<label for="dept-console">Console</label><br>
+
+<input type="checkbox" id="dept-mamas-prayer" name="department_unit" value="Mama's Prayer Team">
+<label for="dept-mamas-prayer">Mama's Prayer Team</label><br>
+
+<input type="checkbox" id="dept-ushers" name="department_unit" value="Ushers">
+<label for="dept-ushers">Ushers</label><br>
+
+<input type="checkbox" id="dept-none" name="department_unit" value="None">
+<label for="dept-none">None</label><br>
 
 
     <h4>Transportation Planning:</h4>
@@ -1133,33 +1169,28 @@ childrenChoice.addEventListener("change", updateChildrenVisibility);
 updateChildrenVisibility();
 </script>
 <script>
+
 const departmentBoxes = document.querySelectorAll(
     'input[name="department_unit"]'
 );
 
 departmentBoxes.forEach(function(box) {
-
     box.addEventListener("change", function() {
 
-        const noneBox = document.getElementById("none");
+        const noneBox = document.getElementById("dept-none");
 
-        if (this.id === "none" && this.checked) {
-
+        if (this.id === "dept-none" && this.checked) {
             departmentBoxes.forEach(function(otherBox) {
-                if (otherBox.id !== "none") {
+                if (otherBox.id !== "dept-none") {
                     otherBox.checked = false;
                 }
             });
-
-        } else if (this.id !== "none" && this.checked) {
-
+        } else if (this.id !== "dept-none" && this.checked) {
             noneBox.checked = false;
-
         }
-
     });
-
 });
+
 </script>
 
 <script>
